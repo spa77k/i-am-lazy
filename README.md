@@ -28,19 +28,21 @@ i-am-lazy ends that. Your AI agent looks things up, does the work, and verifies 
 - **Nothing beyond what you asked:** "look" means report only, "fix" means fix and verify, "commit" means commit without pushing.
 - **No more "try it and let me know":** it runs the tests and checks production itself, then shows you.
 - **Short commands work:** `push`, `1`, or `both` is enough. Voice input full of filler words is understood.
-- **Say it once:** corrections are saved to your instruction file.
+- **Say it once:** lasting corrections are added to your instruction files. One-off choices are not turned into permanent rules.
 - **Easy questions:** anything it must ask comes at once, answerable with `1` or `y`.
 
 ## Why it is safe to hand over
 
-Less effort, but the decisions stay yours. These always wait for your `y`:
+Less effort, but the decisions stay yours. These need your permission covering what is affected and what changes:
 
 - Irreversible actions, such as deleting data
 - Anything that costs money
 - Publishing or sending anything others can see
 - Changing production
 
-It never enters passwords, API keys, or payment details.
+If you already gave that permission for the same action, it does not ask again. If the recipient, content, or cost is still undecided, it prepares a concrete proposal and then asks.
+
+When a sign-in or another step only you can do comes up, it tells you the one action you need to take. It never asks you to paste passwords or API keys into the chat.
 
 ## Install
 
@@ -50,7 +52,7 @@ For Claude Code, one line:
 git clone https://github.com/spa77k/i-am-lazy.git && mkdir -p ~/.claude/skills && cp -r i-am-lazy/skills/i-am-lazy ~/.claude/skills/
 ```
 
-Then talk to it as usual. Short instructions like "just do it" or "too lazy" trigger it automatically, or call it with `/i-am-lazy`.
+Then talk to it as usual. It is used automatically when you ask the agent to take work or decisions off your hands, such as "just do it" or "too lazy". A short reply or voice input alone does not trigger it. You can also call it with `/i-am-lazy`.
 
 ## License
 
